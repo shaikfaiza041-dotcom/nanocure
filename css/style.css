@@ -437,6 +437,9 @@ mark{ background: rgba(0,166,180,.35); color: inherit; border-radius: 2px; }
 
 /* ---------------------------- Modal ---------------------------- */
 .modal{ position: fixed; inset:0; z-index: 300; display:flex; align-items:center; justify-content:center; padding: 1.5rem; }
+.modal[hidden] {
+  display: none !important;
+}
 .modal__backdrop{ position:absolute; inset:0; background: rgba(11,37,69,.55); backdrop-filter: blur(2px); }
 .modal__panel{
   position:relative; background: var(--panel); border-radius: var(--radius-lg); max-width: 520px; width:100%;
