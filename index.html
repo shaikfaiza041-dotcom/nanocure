@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanoparticles in Cancer Treatment | NANO•CURE</title>
+<meta name="description" content="An interactive scientific explainer on how engineered nanoparticles are being investigated to improve the delivery, imaging and therapy of cancer treatments.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= READING PROGRESS (vessel motif) ================= -->
+<div class="vessel-progress" aria-hidden="true">
+  <div class="vessel-progress__fill" id="progressFill"></div>
+  <div class="vessel-progress__particle" id="progressParticle"></div>
+</div>
+
+<!-- ================= SKIP LINK ================= -->
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="site-header__inner">
+    <a href="#top" class="brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="30" height="30">
+          <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2" opacity="0.35"/>
+          <circle cx="20" cy="20" r="3.4" fill="currentColor"/>
+          <circle cx="32.5" cy="20" r="2.4" fill="currentColor"/>
+          <circle cx="10" cy="9.5" r="2" fill="currentColor" opacity="0.7"/>
+          <circle cx="9" cy="30" r="2" fill="currentColor" opacity="0.7"/>
+        </svg>
+      </span>
+      <span class="brand__text">NANO<span class="brand__dot">•</span>CURE</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary">
+      <a href="#overview">Overview</a>
+      <a href="#what-are-nanoparticles">Nanoparticles</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#applications">Applications</a>
+      <a href="#advantages">Benefits &amp; Challenges</a>
+      <a href="#future">Future</a>
+      <a href="#references">References</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-wrap">
+        <button class="icon-btn" id="searchToggle" aria-label="Search this article" aria-expanded="false" aria-controls="searchPanel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="search-panel" id="searchPanel" hidden>
+          <input type="search" id="searchInput" placeholder="Search this article&hellip; e.g. liposome" aria-label="Search article content">
+          <div class="search-results" id="searchResults" role="listbox"></div>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">SCIENCE · RESEARCH · EXPLAINED</p>
+      <h1 class="hero__title">Nanoparticles in<br>Cancer Treatment</h1>
+      <p class="hero__subtitle">Engineering medicine at the nanoscale to target cancer more precisely.</p>
+      <div class="hero__actions">
+        <a href="#overview" class="btn btn--primary">Explore the Science</a>
+        <a href="#how-it-works" class="btn btn--ghost">How It Works</a>
+      </div>
+      <p class="hero__note">A Wikipedia-style, evidence-aware explainer. Not medical advice.</p>
+    </div>
+
+    <div class="hero__visual" id="heroVisual">
+      <svg class="vessel-svg" viewBox="0 0 640 480" role="img" aria-label="Animated diagram of nanoparticles carrying drug molecules through a blood vessel toward a cancer cell">
+        <defs>
+          <linearGradient id="vesselGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1976D2" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#00A6B4" stop-opacity="0.28"/>
+          </linearGradient>
+          <radialGradient id="cellGrad" cx="35%" cy="35%" r="75%">
+            <stop offset="0%" stop-color="#D64545" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#8f2626" stop-opacity="0.95"/>
+          </radialGradient>
+        </defs>
+
+        <!-- blood vessel walls -->
+        <path d="M0,120 C120,90 200,150 340,120 C450,98 540,140 640,110" fill="none" stroke="#0B2545" stroke-opacity="0.18" stroke-width="70" stroke-linecap="round"/>
+        <path d="M0,120 C120,90 200,150 340,120 C450,98 540,140 640,110" fill="none" stroke="url(#vesselGrad)" stroke-width="60" stroke-linecap="round"/>
+        <path id="vesselPath" d="M0,120 C120,90 200,150 340,120 C450,98 540,140 640,110" fill="none" stroke="none"/>
+
+        <!-- cancer cell cluster -->
+        <g class="cell-cluster" transform="translate(470,300)">
+          <ellipse cx="40" cy="10" rx="72" ry="60" fill="url(#cellGrad)"/>
+          <ellipse cx="-45" cy="55" rx="34" ry="28" fill="url(#cellGrad)" opacity="0.85"/>
+          <circle cx="46" cy="4" r="16" fill="#5c1717" opacity="0.7"/>
+          <circle cx="10" cy="35" r="9" fill="#5c1717" opacity="0.55"/>
+        </g>
+
+        <!-- traveling nanoparticles (drug carriers) -->
+        <g class="np-fleet">
+          <g class="nanoparticle np--1"><circle r="7" fill="#1976D2"/><circle r="2.4" fill="#F7FAFC"/></g>
+          <g class="nanoparticle np--2"><circle r="6" fill="#00A6B4"/><circle r="2" fill="#F7FAFC"/></g>
+          <g class="nanoparticle np--3"><circle r="7.5" fill="#1976D2"/><circle r="2.4" fill="#F7FAFC"/></g>
+          <g class="nanoparticle np--4"><circle r="5.5" fill="#00A6B4"/><circle r="1.8" fill="#F7FAFC"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#overview" aria-label="Scroll to overview">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+  </a>
+</section>
+
+<!-- ================= MAIN LAYOUT ================= -->
+<div class="page-shell" id="main-content">
+
+  <!-- Mobile TOC toggle -->
+  <button class="toc-mobile-toggle" id="tocMobileToggle" aria-expanded="false" aria-controls="tocSidebar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/></svg>
+    Contents
+  </button>
+
+  <!-- ============ LEFT: TABLE OF CONTENTS ============ -->
+  <aside class="toc-sidebar" id="tocSidebar" aria-label="Table of contents">
+    <div class="toc-sidebar__inner">
+      <p class="toc-label">Contents</p>
+      <ol class="toc-list" id="tocList">
+        <li><a href="#overview" data-toc="overview"><span class="toc-num">01</span>Overview</a></li>
+        <li><a href="#what-are-nanoparticles" data-toc="what-are-nanoparticles"><span class="toc-num">02</span>What are nanoparticles?</a></li>
+        <li><a href="#types" data-toc="types"><span class="toc-num">03</span>Types</a></li>
+        <li><a href="#how-it-works" data-toc="how-it-works"><span class="toc-num">04</span>How targeted delivery works</a></li>
+        <li><a href="#applications" data-toc="applications"><span class="toc-num">05</span>Cancer treatment applications</a></li>
+        <li><a href="#advantages" data-toc="advantages"><span class="toc-num">06</span>Advantages</a></li>
+        <li><a href="#challenges" data-toc="challenges"><span class="toc-num">07</span>Challenges</a></li>
+        <li><a href="#research" data-toc="research"><span class="toc-num">08</span>Current research</a></li>
+        <li><a href="#future" data-toc="future"><span class="toc-num">09</span>Future directions</a></li>
+        <li><a href="#references" data-toc="references"><span class="toc-num">10</span>References</a></li>
+      </ol>
+    </div>
+  </aside>
+
+  <!-- ============ CENTER: ARTICLE ============ -->
+  <main class="article">
+
+    <!-- 01 OVERVIEW -->
+    <section class="article-section" id="overview">
+      <p class="section-eyebrow">01 · Overview</p>
+      <h2>Overview</h2>
+      <p>Nanomedicine applies engineered materials on the scale of roughly 1&ndash;200 nanometres to problems in diagnosis and therapy. In oncology, one active research direction is building nanoscale carriers that transport drugs, imaging agents, or genetic material through the body with more control than the free molecule alone would allow.</p>
+      <p>The idea is not that nanoparticles fight cancer by themselves. Rather, they are engineered <em>platforms</em>: their size, surface chemistry, and structure can be tuned to influence how long a therapeutic circulates, where it tends to accumulate, and how and when it is released. Some nanoparticle-based medicines are already in clinical use; many more are in preclinical or clinical research stages.</p>
+      <p>This article walks through what nanoparticles are, the major platform types under investigation, how targeted delivery is generally understood to work, where the field is applied today, and the honest balance of advantages and open challenges.</p>
+    </section>
+
+    <!-- 02 WHAT ARE NANOPARTICLES -->
+    <section class="article-section" id="what-are-nanoparticles">
+      <p class="section-eyebrow">02 · Fundamentals</p>
+      <h2>What are nanoparticles?</h2>
+      <p>A nanoparticle is a structure with at least one dimension smaller than roughly 100&ndash;200 nanometres &mdash; small enough to interact with cells and biological molecules on their own physical scale, yet large enough to be engineered as a multi-part carrier: a core, a surface coating, and often a targeting or drug-carrying payload.</p>
+      <p><strong>Why size matters:</strong> at the nanoscale, particles behave differently than bulk material. Their high surface-area-to-volume ratio, their ability to be coated with molecules that help them evade rapid clearance, and their size relative to the gaps between cells all shape how they move through blood vessels and tissue.</p>
+
+      <div class="callout callout--info">
+        <p><strong>Why nanoparticles are useful in medicine:</strong> a well-designed nanoparticle can protect a fragile drug from breaking down in the bloodstream, carry a higher local payload, and be engineered to release its contents preferentially in certain environments &mdash; reducing, though not eliminating, exposure of healthy tissue.</p>
+      </div>
+
+      <h3>Getting a feel for the scale</h3>
+      <p>Drag the slider to compare a nanoparticle against everyday and biological reference points.</p>
+
+      <div class="scale-widget" id="scaleWidget">
+        <div class="scale-widget__stage" aria-hidden="true">
+          <div class="scale-ruler">
+            <div class="scale-object" id="scaleObject"></div>
+          </div>
+        </div>
+        <div class="scale-widget__readout">
+          <span class="scale-value mono" id="scaleValue">100 nm</span>
+          <span class="scale-compare" id="scaleCompare">A typical drug-carrying nanoparticle</span>
+        </div>
+        <input type="range" id="scaleSlider" min="0" max="4" step="0.01" value="2" aria-label="Nanoscale size comparison slider">
+        <div class="scale-widget__ticks">
+          <span>Molecule<br><span class="mono">~1 nm</span></span>
+          <span>Nanoparticle<br><span class="mono">~10&ndash;200 nm</span></span>
+          <span>Virus<br><span class="mono">~100 nm</span></span>
+          <span>Cell<br><span class="mono">~10 &micro;m</span></span>
+          <span>Human hair<br><span class="mono">~80 &micro;m</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 TYPES -->
+    <section class="article-section" id="types">
+      <p class="section-eyebrow">03 · Platforms</p>
+      <h2>Types of nanoparticles</h2>
+      <p>Researchers work with several families of nanoparticle platforms, each with distinct materials, strengths, and open questions. Select a card to read more.</p>
+
+      <div class="type-grid" id="typeGrid">
+        <!-- cards injected/enhanced by JS from markup below -->
+        <button class="type-card" data-type="liposomes">
+          <span class="type-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="24" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.6"/></svg>
+          </span>
+          <span class="type-card__name">Liposomes</span>
+          <span class="type-card__desc">Spherical vesicles built from lipid layers, used as drug-delivery vehicles.</span>
+          <span class="type-card__more">Learn more →</span>
+        </button>
+
+        <button class="type-card" data-type="polymeric">
+          <span class="type-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M10 24c4-8 8-8 12 0s8 8 12 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.4"/></svg>
+          </span>
+          <span class="type-card__name">Polymeric nanoparticles</span>
+          <span class="type-card__desc">Engineered polymer matrices designed for controlled, sustained drug release.</span>
+          <span class="type-card__more">Learn more →</span>
+        </button>
+
+        <button class="type-card" data-type="gold">
+          <span class="type-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="currentColor" opacity="0.85"/><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="1.4" opacity="0.4"/></svg>
+          </span>
+          <span class="type-card__name">Gold nanoparticles</span>
+          <span class="type-card__desc">Metallic particles investigated for imaging contrast and photothermal approaches.</span>
+          <span class="type-card__more">Learn more →</span>
+        </button>
+
+        <button class="type-card" data-type="magnetic">
+          <span class="type-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M14 30V16a10 10 0 0 1 20 0v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="10" y="28" width="8" height="8" fill="currentColor" opacity="0.85"/><rect x="30" y="28" width="8" height="8" fill="currentColor" opacity="0.5"/></svg>
+          </span>
+          <span class="type-card__name">Magnetic nanoparticles</span>
+          <span class="type-card__desc">Iron-oxide-based particles studied for imaging and magnetically-assisted targeting research.</span>
+          <span class="type-card__more">Learn more →</span>
+        </button>
+
+        <button class="type-card" data-type="silica">
+          <span class="type-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="18" r="2.4" fill="currentColor"/><circle cx="30" cy="18" r="2.4" fill="currentColor"/><circle cx="18" cy="30" r="2.4" fill="currentColor"/><circle cx="30" cy="30" r="2.4" fill="currentColor"/></svg>
+          </span>
+          <span class="type-card__name">Silica nanoparticles</span>
+          <span class="type-card__desc">Porous particles with tunable pore structure for drug loading and imaging research.</span>
+          <span class="type-card__more">Learn more →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 04 HOW IT WORKS -->
+    <section class="article-section article-section--wide" id="how-it-works">
+      <p class="section-eyebrow">04 · Mechanism</p>
+      <h2>How nanoparticle-based targeting works</h2>
+      <p>The journey of a nanoparticle-based therapy from injection to action is generally described in six stages. Click each step to see the vessel visualization respond.</p>
+
+      <div class="stepper" id="stepper">
+        <div class="stepper__visual">
+          <svg class="stepper-svg" id="stepperSvg" viewBox="0 0 700 260" role="img" aria-label="Diagram of a blood vessel showing nanoparticles moving toward and into a cancer cell">
+            <path d="M0,60 C150,20 250,100 350,60 C480,15 600,90 700,55" fill="none" stroke="#0B2545" stroke-opacity="0.15" stroke-width="46" stroke-linecap="round"/>
+            <g class="stepper-cell" transform="translate(600,175)">
+              <ellipse cx="0" cy="0" rx="60" ry="50" fill="#D64545" fill-opacity="0.88"/>
+              <circle cx="6" cy="-4" r="14" fill="#8f2626" opacity="0.75"/>
+            </g>
+            <g class="stepper-fleet" id="stepperFleet">
+              <circle class="sp sp--1" r="6" fill="#1976D2"/>
+              <circle class="sp sp--2" r="5" fill="#00A6B4"/>
+              <circle class="sp sp--3" r="6.5" fill="#1976D2"/>
+            </g>
+          </svg>
+        </div>
+
+        <ol class="stepper__list" id="stepperList">
+          <li class="stepper__item is-active" data-step="1">
+            <button class="stepper__btn">
+              <span class="stepper__index mono">01</span>
+              <span class="stepper__label">Administration</span>
+            </button>
+            <p class="stepper__detail">The nanoparticle formulation is introduced into the body, most often by intravenous injection, entering systemic circulation.</p>
+          </li>
+          <li class="stepper__item" data-step="2">
+            <button class="stepper__btn">
+              <span class="stepper__index mono">02</span>
+              <span class="stepper__label">Circulation</span>
+            </button>
+            <p class="stepper__detail">Particles travel through the bloodstream. Surface coatings (such as PEG) are often used to help them evade rapid clearance and remain in circulation longer.</p>
+          </li>
+          <li class="stepper__item" data-step="3">
+            <button class="stepper__btn">
+              <span class="stepper__index mono">03</span>
+              <span class="stepper__label">Accumulation</span>
+            </button>
+            <p class="stepper__detail">Some particles accumulate near tumor tissue, a process influenced by tumor blood-vessel structure and particle size &mdash; an effect studied under the umbrella of passive targeting.</p>
+          </li>
+          <li class="stepper__item" data-step="4">
+            <button class="stepper__btn">
+              <span class="stepper__index mono">04</span>
+              <span class="stepper__label">Recognition</span>
+            </button>
+            <p class="stepper__detail">Particles engineered with targeting ligands can be designed to preferentially bind markers associated with the tumor environment &mdash; an active area of active targeting research.</p>
+          </li>
+          <li class="stepper__item" data-step="5">
+            <button class="stepper__btn">
+              <span class="stepper__index mono">05</span>
+              <span class="stepper__label">Cellular uptake</span>
+            </button>
+            <p class="stepper__detail">Depending on design, particles may be taken up by cells or release their contents locally in the surrounding tissue.</p>
+          </li>
+          <li class="stepper__item" data-step="6">
+            <button class="stepper__btn">
+              <span class="stepper__index mono">06</span>
+              <span class="stepper__label">Drug release</span>
+            </button>
+            <p class="stepper__detail">The therapeutic payload is released &mdash; sometimes triggered by local conditions such as pH or enzymes &mdash; to act on the target tissue.</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- CONVENTIONAL VS NANOPARTICLE COMPARISON -->
+      <h3>Conventional vs. nanoparticle-based delivery</h3>
+      <p class="muted">Nanoparticle systems do not guarantee perfect targeting. Outcomes depend heavily on the specific technology, the tumor type, and the broader biological context.</p>
+
+      <div class="compare">
+        <div class="compare__col">
+          <p class="compare__title">Conventional drug delivery</p>
+          <div class="compare__flow">
+            <div class="flow-node">Drug</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node">Systemic circulation</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node flow-node--warn">Cancer + healthy tissue exposed</div>
+          </div>
+        </div>
+        <div class="compare__col compare__col--nano">
+          <p class="compare__title">Nanoparticle-based delivery</p>
+          <div class="compare__flow">
+            <div class="flow-node">Nanoparticle carrier</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node">Transport &amp; circulation</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node">Targeting / accumulation</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-node flow-node--good">Controlled, more localized release</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CELL VISUAL -->
+    <section class="article-section article-section--wide" id="cell-visual">
+      <p class="section-eyebrow">Interactive</p>
+      <h2>Explore a cancer cell environment</h2>
+      <p>Hover or tap the nanoparticles around the cell to see what each one represents.</p>
+      <div class="cell-explorer" id="cellExplorer">
+        <svg viewBox="0 0 600 380" role="img" aria-label="Interactive diagram of a cancer cell surrounded by different nanoparticle types">
+          <defs>
+            <radialGradient id="cellGrad2" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#e05a5a"/>
+              <stop offset="100%" stop-color="#a13030"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="300" cy="200" rx="130" ry="105" fill="url(#cellGrad2)"/>
+          <ellipse cx="330" cy="180" rx="34" ry="28" fill="#5c1717" opacity="0.75"/>
+          <ellipse cx="255" cy="235" rx="16" ry="13" fill="#5c1717" opacity="0.5"/>
+
+          <g class="hover-np" tabindex="0" data-name="Liposome" data-tip="Lipid-based carrier investigated for delivering therapeutic molecules." transform="translate(120,90)">
+            <circle r="14" fill="#1976D2" opacity="0.9"/><circle r="5" fill="#F7FAFC"/>
+          </g>
+          <g class="hover-np" tabindex="0" data-name="Gold nanoparticle" data-tip="Metallic particle studied for imaging contrast and photothermal research." transform="translate(470,110)">
+            <circle r="12" fill="#C99A2E"/><circle r="4" fill="#F7FAFC"/>
+          </g>
+          <g class="hover-np" tabindex="0" data-name="Polymeric nanoparticle" data-tip="Polymer matrix engineered for controlled, sustained drug release." transform="translate(90,270)">
+            <circle r="13" fill="#00A6B4" opacity="0.9"/><circle r="4.5" fill="#F7FAFC"/>
+          </g>
+          <g class="hover-np" tabindex="0" data-name="Magnetic nanoparticle" data-tip="Iron-oxide particle explored for imaging and magnetically-assisted targeting." transform="translate(500,270)">
+            <circle r="12" fill="#5b6b8c"/><circle r="4" fill="#F7FAFC"/>
+          </g>
+          <g class="hover-np" tabindex="0" data-name="Silica nanoparticle" data-tip="Porous particle with tunable structure for drug loading and imaging." transform="translate(300,40)">
+            <circle r="11" fill="#7a5ec9"/><circle r="3.6" fill="#F7FAFC"/>
+          </g>
+        </svg>
+        <div class="cell-tooltip" id="cellTooltip" role="status" hidden>
+          <p class="cell-tooltip__name" id="tooltipName"></p>
+          <p class="cell-tooltip__desc" id="tooltipDesc"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 APPLICATIONS -->
+    <section class="article-section" id="applications">
+      <p class="section-eyebrow">05 · Applications</p>
+      <h2>Cancer treatment applications</h2>
+      <p>Nanoparticle platforms are being investigated across several application areas. Select a card to expand it.</p>
+
+      <div class="app-grid" id="appGrid">
+        <button class="app-card" data-app="delivery">
+          <span class="app-card__icon">💊</span>
+          <span class="app-card__title">Drug Delivery</span>
+          <span class="app-card__summary">Carrying chemotherapeutic or targeted agents with engineered release profiles.</span>
+        </button>
+        <button class="app-card" data-app="imaging">
+          <span class="app-card__icon">🩻</span>
+          <span class="app-card__title">Imaging</span>
+          <span class="app-card__summary">Acting as contrast agents to help visualize tumor tissue in research and diagnostic imaging.</span>
+        </button>
+        <button class="app-card" data-app="photothermal">
+          <span class="app-card__icon">🔥</span>
+          <span class="app-card__title">Photothermal Therapy</span>
+          <span class="app-card__summary">Certain particles absorb light and convert it to localized heat, an approach under investigation.</span>
+        </button>
+        <button class="app-card" data-app="gene">
+          <span class="app-card__icon">🧬</span>
+          <span class="app-card__title">Gene / Nucleic Acid Delivery</span>
+          <span class="app-card__summary">Protecting and transporting RNA or DNA-based therapeutics to target cells.</span>
+        </button>
+        <button class="app-card" data-app="targeted">
+          <span class="app-card__icon">🎯</span>
+          <span class="app-card__title">Targeted Therapy</span>
+          <span class="app-card__summary">Surface ligands designed to help particles preferentially engage tumor-associated markers.</span>
+        </button>
+        <button class="app-card" data-app="theranostics">
+          <span class="app-card__icon">🔬</span>
+          <span class="app-card__title">Theranostics</span>
+          <span class="app-card__summary">Combining therapeutic and diagnostic function within a single engineered platform.</span>
+        </button>
+      </div>
+
+      <div class="app-detail" id="appDetail" hidden>
+        <button class="app-detail__close" id="appDetailClose" aria-label="Close detail">&times;</button>
+        <h3 id="appDetailTitle"></h3>
+        <p id="appDetailBody"></p>
+      </div>
+    </section>
+
+    <!-- MYTH VS FACT -->
+    <section class="article-section" id="myth-fact">
+      <p class="section-eyebrow">Common misconceptions</p>
+      <h2>Myth vs. Fact</h2>
+      <div class="myth-grid" id="mythGrid">
+        <div class="myth-card">
+          <p class="myth-card__label myth-card__label--myth">Myth</p>
+          <p class="myth-card__text">"Nanoparticles automatically destroy cancer cells."</p>
+          <p class="myth-card__label myth-card__label--fact">Fact</p>
+          <p class="myth-card__text">Nanoparticles are engineered platforms that can support drug delivery, imaging, and other therapeutic strategies &mdash; they don't act on their own.</p>
+        </div>
+        <div class="myth-card">
+          <p class="myth-card__label myth-card__label--myth">Myth</p>
+          <p class="myth-card__text">"Nanoparticle delivery always avoids healthy tissue completely."</p>
+          <p class="myth-card__label myth-card__label--fact">Fact</p>
+          <p class="myth-card__text">Targeting can improve selectivity in some cases, but it is not perfect, and off-target effects remain an active research concern.</p>
+        </div>
+        <div class="myth-card">
+          <p class="myth-card__label myth-card__label--myth">Myth</p>
+          <p class="myth-card__text">"All nanoparticle cancer treatments are experimental."</p>
+          <p class="myth-card__label myth-card__label--fact">Fact</p>
+          <p class="myth-card__text">Some nanoparticle-based formulations, such as certain liposomal chemotherapy drugs, are already approved and in clinical use; many others remain in research stages.</p>
+        </div>
+        <div class="myth-card">
+          <p class="myth-card__label myth-card__label--myth">Myth</p>
+          <p class="myth-card__text">"Bigger nanoparticles work better."</p>
+          <p class="myth-card__label myth-card__label--fact">Fact</p>
+          <p class="myth-card__text">Size involves trade-offs &mdash; it affects circulation time, tissue penetration, and clearance, so researchers optimize rather than maximize size.</p>
+        </div>
+        <div class="myth-card">
+          <p class="myth-card__label myth-card__label--myth">Myth</p>
+          <p class="myth-card__text">"Nanomedicine is a single, uniform technology."</p>
+          <p class="myth-card__label myth-card__label--fact">Fact</p>
+          <p class="myth-card__text">It spans many distinct material platforms (lipid, polymer, metal, silica and more), each with different properties and use cases.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06/07 ADVANTAGES & CHALLENGES -->
+    <section class="article-section" id="advantages">
+      <p class="section-eyebrow">06 · Balance sheet</p>
+      <h2>Advantages and challenges</h2>
+      <p>Nanoparticle-based cancer research carries real promise alongside real open problems. Both deserve equal attention.</p>
+
+      <div class="balance-grid">
+        <div class="balance-col balance-col--pro">
+          <h3>Advantages</h3>
+          <ul class="balance-list">
+            <li>Potential for controlled drug release</li>
+            <li>Ability to carry therapeutic molecules that are otherwise unstable</li>
+            <li>Opportunities for targeted or localized delivery</li>
+            <li>New imaging possibilities</li>
+            <li>Multifunctional, combinable platforms (theranostics)</li>
+          </ul>
+        </div>
+        <div class="balance-col balance-col--con" id="challenges">
+          <h3>Challenges</h3>
+          <ul class="balance-list">
+            <li>Biological complexity of tumors and the immune system</li>
+            <li>Delivery efficiency &mdash; only a fraction of a dose may reach the target</li>
+            <li>Toxicity and long-term safety evaluation</li>
+            <li>Manufacturing complexity and batch consistency</li>
+            <li>Physical and chemical stability during storage and circulation</li>
+            <li>Clearance from the body over time</li>
+            <li>Regulatory requirements for approval</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 RESEARCH TIMELINE -->
+    <section class="article-section article-section--wide" id="research">
+      <p class="section-eyebrow">08 · Current research</p>
+      <h2>Research timeline</h2>
+      <p>A general, non-exhaustive view of how the field has developed. Exact dates vary by source; milestones below are described broadly rather than with invented precision.</p>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline__track">
+          <div class="timeline__item">
+            <p class="timeline__era mono">1960s&ndash;70s</p>
+            <p class="timeline__text">Early liposome research lays foundational understanding of lipid-based drug carriers.</p>
+          </div>
+          <div class="timeline__item">
+            <p class="timeline__era mono">1990s</p>
+            <p class="timeline__text">Surface-modified ("stealth") liposomes are developed to extend circulation time in the body.</p>
+          </div>
+          <div class="timeline__item">
+            <p class="timeline__era mono">Mid-1990s</p>
+            <p class="timeline__text">The first liposomal chemotherapy formulation receives regulatory approval, marking early clinical validation of the approach.</p>
+          </div>
+          <div class="timeline__item">
+            <p class="timeline__era mono">2000s</p>
+            <p class="timeline__text">Polymeric and protein-bound nanoparticle formulations expand into oncology research and clinical use.</p>
+          </div>
+          <div class="timeline__item">
+            <p class="timeline__era mono">2000s&ndash;2010s</p>
+            <p class="timeline__text">Gold, magnetic and silica nanoparticle platforms are increasingly explored for imaging and combined therapy research.</p>
+          </div>
+          <div class="timeline__item">
+            <p class="timeline__era mono">2010s</p>
+            <p class="timeline__text">Nucleic-acid delivery research (siRNA, mRNA) accelerates interest in lipid nanoparticle engineering.</p>
+          </div>
+          <div class="timeline__item">
+            <p class="timeline__era mono">Today</p>
+            <p class="timeline__text">Active research continues across targeting strategies, tumor microenvironment biology, and manufacturing scalability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 FUTURE -->
+    <section class="article-section" id="future">
+      <p class="section-eyebrow">09 · Future directions</p>
+      <h2>The future of nanomedicine</h2>
+      <p>Several directions are actively shaping where this research field may go next. These remain research-stage ideas, not established treatments.</p>
+
+      <div class="future-grid">
+        <div class="future-card"><span class="future-card__icon">🧭</span><h3>Personalized nanomedicine</h3><p>Tailoring nanoparticle design to an individual tumor's biology.</p></div>
+        <div class="future-card"><span class="future-card__icon">🎯</span><h3>Precision targeting</h3><p>Refining surface ligands to more selectively engage tumor markers.</p></div>
+        <div class="future-card"><span class="future-card__icon">⏱️</span><h3>Smart drug release</h3><p>Triggering release in response to local conditions like pH or enzyme activity.</p></div>
+        <div class="future-card"><span class="future-card__icon">🌐</span><h3>Tumor microenvironment targeting</h3><p>Designing particles that respond to the tissue surrounding a tumor, not just the tumor itself.</p></div>
+        <div class="future-card"><span class="future-card__icon">🤖</span><h3>AI-assisted design</h3><p>Using computational tools to explore nanoparticle formulation and targeting strategies faster.</p></div>
+        <div class="future-card"><span class="future-card__icon">📡</span><h3>Advanced imaging</h3><p>Combining nanoparticle contrast agents with higher-resolution imaging techniques.</p></div>
+        <div class="future-card"><span class="future-card__icon">🧪</span><h3>Theranostics</h3><p>Merging diagnostic and therapeutic function into single, multipurpose platforms.</p></div>
+      </div>
+    </section>
+
+    <!-- 10 REFERENCES -->
+    <section class="article-section" id="references">
+      <p class="section-eyebrow">10 · References</p>
+      <h2>References</h2>
+      <p class="muted">This is an educational overview. For authoritative, current information, consult the primary sources below.</p>
+      <ol class="reference-list">
+        <li id="ref1"><span class="ref-num mono">[1]</span> National Cancer Institute &mdash; Nanotechnology in Cancer. <a href="https://www.cancer.gov" target="_blank" rel="noopener">cancer.gov</a></li>
+        <li id="ref2"><span class="ref-num mono">[2]</span> National Institutes of Health &mdash; general research information. <a href="https://www.nih.gov" target="_blank" rel="noopener">nih.gov</a></li>
+        <li id="ref3"><span class="ref-num mono">[3]</span> U.S. Food and Drug Administration &mdash; drug products and nanomaterials guidance. <a href="https://www.fda.gov" target="_blank" rel="noopener">fda.gov</a></li>
+        <li id="ref4"><span class="ref-num mono">[4]</span> PubMed &mdash; peer-reviewed literature search on nanoparticle cancer therapy. <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov</a></li>
+        <li id="ref5"><span class="ref-num mono">[5]</span> Nature Reviews Cancer &mdash; nanomedicine research coverage. <a href="https://www.nature.com" target="_blank" rel="noopener">nature.com</a></li>
+        <li id="ref6"><span class="ref-num mono">[6]</span> American Cancer Society &mdash; patient-facing treatment information. <a href="https://www.cancer.org" target="_blank" rel="noopener">cancer.org</a></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- ============ RIGHT: QUICK FACTS ============ -->
+  <aside class="facts-sidebar" aria-label="Quick facts">
+    <div class="facts-card">
+      <p class="facts-card__title">Nanoparticles in Cancer Treatment</p>
+      <div class="facts-card__visual" aria-hidden="true">
+        <svg viewBox="0 0 120 90"><ellipse cx="60" cy="45" rx="50" ry="15" fill="none" stroke="#1976D2" stroke-width="1.4" opacity="0.5"/><circle cx="30" cy="45" r="4" fill="#00A6B4"/><circle cx="60" cy="35" r="4" fill="#1976D2"/><circle cx="90" cy="50" r="4" fill="#00A6B4"/></svg>
+      </div>
+      <dl class="facts-list">
+        <div class="facts-row"><dt>Field</dt><dd>Nanomedicine</dd></div>
+        <div class="facts-row"><dt>Scale</dt><dd class="mono">1&ndash;200 nm</dd></div>
+        <div class="facts-row"><dt>Primary goal</dt><dd>Targeted delivery &amp; therapeutic enhancement</dd></div>
+        <div class="facts-row"><dt>Applications</dt><dd>Drug delivery, imaging, therapy, theranostics</dd></div>
+        <div class="facts-row"><dt>Research status</dt><dd>Varies by platform &amp; application</dd></div>
+      </dl>
+    </div>
+
+    <div class="facts-card facts-card--note">
+      <p class="facts-card__title">Reading note</p>
+      <p>Statements in this article use research-appropriate language. Where a claim describes an established, approved treatment, it is noted explicitly; otherwise assume research or investigational stage.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__brand">
+      <p class="brand__text">NANO<span class="brand__dot">•</span>CURE</p>
+      <p>Exploring the science of nanotechnology and cancer treatment.</p>
+    </div>
+    <nav class="site-footer__links" aria-label="Footer">
+      <a href="#overview">Overview</a>
+      <a href="#types">Nanoparticles</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#applications">Applications</a>
+      <a href="#research">Research</a>
+      <a href="#references">References</a>
+    </nav>
+    <div class="site-footer__meta">
+      <p>Educational project</p>
+      <p>Last updated: <time datetime="2026-08-25">August 2026</time></p>
+    </div>
+  </div>
+  <div class="site-footer__disclaimer">
+    This website is intended for educational purposes only and does not provide medical advice or recommend a specific cancer treatment.
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<!-- Modal for nanoparticle type detail -->
+<div class="modal" id="typeModal" hidden>
+  <div class="modal__backdrop" id="typeModalBackdrop"></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" id="typeModalClose" aria-label="Close">&times;</button>
+    <p class="modal__eyebrow" id="modalEyebrow"></p>
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody"></p>
+    <p class="modal__apps"><strong>Potential applications:</strong> <span id="modalApps"></span></p>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
